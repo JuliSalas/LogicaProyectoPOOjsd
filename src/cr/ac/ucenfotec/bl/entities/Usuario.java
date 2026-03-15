@@ -1,5 +1,8 @@
 package cr.ac.ucenfotec.bl.entities;
-
+/**
+ * Representa un usuario dentro del sistema de subastas.
+ * Contiene la información básica del participante.
+ */
 public class Usuario {
 
     private String nombre;
@@ -7,8 +10,14 @@ public class Usuario {
     private int edad;
     private String correo;
 
+    /**
+     * Constructor por defecto.
+     */
     public Usuario(){}
 
+    /**
+     * Constructor que inicializa todos los atributos del usuario.
+     */
     public Usuario(String nombre, String identificacion, int edad, String correo){
         this.nombre = nombre;
         this.identificacion = identificacion;
@@ -48,6 +57,9 @@ public class Usuario {
         this.correo = correo;
     }
 
+    /**
+     * Devuelve la representación en texto del usuario.
+     */
     @Override
     public String toString(){
         return "Nombre: " + nombre +
