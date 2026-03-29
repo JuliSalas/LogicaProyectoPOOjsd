@@ -1,70 +1,160 @@
 package cr.ac.ucenfotec.bl.entities;
+
+import java.time.LocalDate;
+import java.time.Period;
+
 /**
- * Representa un usuario dentro del sistema de subastas.
- * Contiene la información básica del participante.
+ * Representa un usuario general dentro del sistema de subastas.
+ * Esta clase funciona como base para los diferentes tipos de usuario.
  */
 public class Usuario {
 
-    private String nombre;
+    private String nombreCompleto;
     private String identificacion;
-    private int edad;
-    private String correo;
+    private LocalDate fechaNacimiento;
+    private String contrasena;
+    private String correoElectronico;
 
     /**
-     * Constructor por defecto.
+     * Constructor por defecto de la clase Usuario.
      */
-    public Usuario(){}
+    public Usuario() {
+    }
 
     /**
-     * Constructor que inicializa todos los atributos del usuario.
+     * Construye un usuario con sus datos principales.
      */
-    public Usuario(String nombre, String identificacion, int edad, String correo){
-        this.nombre = nombre;
+    public Usuario(String nombreCompleto, String identificacion, LocalDate fechaNacimiento,
+                   String contrasena, String correoElectronico) {
+        this.nombreCompleto = nombreCompleto;
         this.identificacion = identificacion;
-        this.edad = edad;
-        this.correo = correo;
+        this.fechaNacimiento = fechaNacimiento;
+        this.contrasena = contrasena;
+        this.correoElectronico = correoElectronico;
     }
 
-    public String getNombre(){
-        return nombre;
+    /**
+     * Obtiene el nombre completo del usuario.
+     */
+    public String getNombreCompleto() {
+        return nombreCompleto;
     }
 
-    public void setNombre(String nombre){
-        this.nombre = nombre;
+    /**
+     * Modifica el nombre completo del usuario.
+     */
+    public void setNombreCompleto(String nombreCompleto) {
+        this.nombreCompleto = nombreCompleto;
     }
 
-    public String getIdentificacion(){
+    /**
+     * Obtiene la identificacion del usuario.
+     */
+    public String getIdentificacion() {
         return identificacion;
     }
 
-    public void setIdentificacion(String identificacion){
+    /**
+     * Modifica la identificacion del usuario.
+     */
+    public void setIdentificacion(String identificacion) {
         this.identificacion = identificacion;
     }
 
-    public int getEdad(){
-        return edad;
-    }
-
-    public void setEdad(int edad){
-        this.edad = edad;
-    }
-
-    public String getCorreo(){
-        return correo;
-    }
-
-    public void setCorreo(String correo){
-        this.correo = correo;
+    /**
+     * Obtiene la fecha de nacimiento del usuario.
+     */
+    public LocalDate getFechaNacimiento() {
+        return fechaNacimiento;
     }
 
     /**
-     * Devuelve la representación en texto del usuario.
+     * Modifica la fecha de nacimiento del usuario.
+     */
+    public void setFechaNacimiento(LocalDate fechaNacimiento) {
+        this.fechaNacimiento = fechaNacimiento;
+    }
+
+    /**
+     * Obtiene la contrasena del usuario.
+     */
+    public String getContrasena() {
+        return contrasena;
+    }
+
+    /**
+     * Modifica la contrasena del usuario.
+     */
+    public void setContrasena(String contrasena) {
+        this.contrasena = contrasena;
+    }
+
+    /**
+     * Obtiene el correo electronico del usuario.
+     */
+    public String getCorreoElectronico() {
+        return correoElectronico;
+    }
+
+    /**
+     * Modifica el correo electronico del usuario.
+     */
+    public void setCorreoElectronico(String correoElectronico) {
+        this.correoElectronico = correoElectronico;
+    }
+
+    /**
+     * Calcula la edad del usuario a partir de su fecha de nacimiento.
+     */
+    public int getEdad() {
+        if (fechaNacimiento == null) {
+            return 0;
+        }
+        return Period.between(fechaNacimiento, LocalDate.now()).getYears();
+    }
+
+    /**
+     * Indica si el usuario es mayor de edad.
+     */
+    public boolean esMayorDeEdad() {
+        return getEdad() >= 18;
+    }
+
+    /**
+     * Obtiene el tipo de usuario.
+     */
+    public String getTipoUsuario() {
+        return "Usuario";
+    }
+
+    /**
+     * Devuelve una representacion en texto del usuario.
      */
     @Override
-    public String toString(){
-        return "Nombre: " + nombre +
-                " | ID: " + identificacion +
-                " | Edad: " + edad +
-                " | Correo: " + correo;
+    public String toString() {
+        return "Tipo: " + getTipoUsuario()
+                + " | Nombre: " + nombreCompleto
+                + " | ID: " + identificacion
+                + " | Edad: " + getEdad()
+                + " | Correo: " + correoElectronico;
+    }
+
+    /**
+     * Compara dos usuarios con base en su identificacion.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj == null || this.getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Usuario other = (Usuario) obj;
+
+        return this.getIdentificacion() != null &&
+                this.getIdentificacion().equals(other.getIdentificacion());
     }
 }

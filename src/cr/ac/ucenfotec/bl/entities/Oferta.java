@@ -1,6 +1,7 @@
 package cr.ac.ucenfotec.bl.entities;
+
 /**
- * Representa una oferta realizada por un usuario en una subasta.
+ * Representa una oferta realizada por un usuario sobre una subasta.
  */
 public class Oferta {
 
@@ -8,46 +9,95 @@ public class Oferta {
     private double precioOfertado;
 
     /**
-     * Constructor por defecto.
+     * Constructor por defecto de la clase Oferta.
      */
-    public Oferta(){}
+    public Oferta() {
+    }
 
     /**
-     * Constructor que inicializa una oferta.
+     * Construye una oferta con el oferente y el precio indicado.
      */
-    public Oferta(Usuario oferente, double precioOfertado){
+    public Oferta(Usuario oferente, double precioOfertado) {
         this.oferente = oferente;
         this.precioOfertado = precioOfertado;
     }
 
-    public Usuario getOferente(){
+    /**
+     * Obtiene el oferente de la oferta.
+     */
+    public Usuario getOferente() {
         return oferente;
     }
 
-    public void setOferente(Usuario oferente){
+    /**
+     * Modifica el oferente de la oferta.
+     */
+    public void setOferente(Usuario oferente) {
         this.oferente = oferente;
     }
 
-    public double getPrecioOfertado(){
+    /**
+     * Obtiene el precio ofertado.
+     */
+    public double getPrecioOfertado() {
         return precioOfertado;
     }
 
-    public void setPrecioOfertado(double precioOfertado){
+    /**
+     * Modifica el precio ofertado.
+     */
+    public void setPrecioOfertado(double precioOfertado) {
         this.precioOfertado = precioOfertado;
     }
 
     /**
-     * Devuelve la representación en texto de la oferta.
+     * Obtiene la puntuacion del oferente si es vendedor o coleccionista.
      */
-    @Override
-    public String toString(){
-        String nombreOferente = "Sin oferente";
-
-        if(oferente != null){
-            nombreOferente = oferente.getNombre();
+    public double getPuntuacionOferente() {
+        if (oferente instanceof Vendedor) {
+            return ((Vendedor) oferente).getPuntuacion();
         }
 
-        return "Oferente: " + nombreOferente +
-                " | Precio: " + precioOfertado;
+        if (oferente instanceof Coleccionista) {
+            return ((Coleccionista) oferente).getPuntuacion();
+        }
+
+        return 0;
+    }
+
+    /**
+     * Devuelve una representacion en texto de la oferta.
+     */
+    @Override
+    public String toString() {
+        String nombreOferente = "Sin oferente";
+
+        if (oferente != null) {
+            nombreOferente = oferente.getNombreCompleto();
+        }
+
+        return "Oferente: " + nombreOferente
+                + " | Puntuacion: " + getPuntuacionOferente()
+                + " | Precio: " + precioOfertado;
+    }
+
+    /**
+     * Compara dos ofertas por oferente y precio ofertado.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj == null || this.getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Oferta other = (Oferta) obj;
+
+        return this.getOferente() != null &&
+                this.getOferente().equals(other.getOferente()) &&
+                this.getPrecioOfertado() == other.getPrecioOfertado();
     }
 }
