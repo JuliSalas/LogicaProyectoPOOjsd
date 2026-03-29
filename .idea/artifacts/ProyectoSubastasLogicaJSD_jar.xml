@@ -1,8 +1,0 @@
-<component name="ArtifactManager">
-  <artifact type="jar" name="ProyectoSubastasLogicaJSD:jar">
-    <output-path>$PROJECT_DIR$/out/artifacts/ProyectoSubastasLogicaJSD_jar</output-path>
-    <root id="archive" name="ProyectoSubastasLogicaJSD.jar">
-      <element id="module-output" name="ProyectoSubastasLogicaJSD" />
-    </root>
-  </artifact>
-</component>
