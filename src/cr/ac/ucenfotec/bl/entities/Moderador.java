@@ -28,23 +28,13 @@ public class Moderador extends Usuario {
      */
     @Override
     public String getTipoUsuario() {
+
         return "Moderador";
     }
 
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-
-        if (obj == null || this.getClass() != obj.getClass()) {
-            return false;
-        }
-
-        Moderador other = (Moderador) obj;
-
-        return this.getIdentificacion() != null &&
-                this.getIdentificacion().equals(other.getIdentificacion());
+        return super.equals(obj);
     }
 }

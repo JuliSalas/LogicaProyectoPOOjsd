@@ -61,6 +61,7 @@ public class Vendedor extends Usuario {
      */
     @Override
     public String getTipoUsuario() {
+
         return "Vendedor";
     }
 

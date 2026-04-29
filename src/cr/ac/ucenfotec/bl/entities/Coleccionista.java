@@ -12,6 +12,7 @@ public class Coleccionista extends Usuario {
     private String direccion;
     private ArrayList<String> intereses;
     private ArrayList<ObjetoSubastable> objetosPropios;
+    private boolean moderador;
 
     /**
      * Constructor por defecto de la clase Coleccionista.
@@ -31,6 +32,7 @@ public class Coleccionista extends Usuario {
         super(nombreCompleto, identificacion, fechaNacimiento, contrasena, correoElectronico);
         this.puntuacion = puntuacion;
         this.direccion = direccion;
+        this.moderador = false;
         intereses = new ArrayList<>();
         objetosPropios = new ArrayList<>();
     }
@@ -39,6 +41,7 @@ public class Coleccionista extends Usuario {
      * Obtiene la puntuacion del coleccionista.
      */
     public double getPuntuacion() {
+
         return puntuacion;
     }
 
@@ -46,6 +49,7 @@ public class Coleccionista extends Usuario {
      * Modifica la puntuacion del coleccionista.
      */
     public void setPuntuacion(double puntuacion) {
+
         this.puntuacion = puntuacion;
     }
 
@@ -53,6 +57,7 @@ public class Coleccionista extends Usuario {
      * Obtiene la direccion del coleccionista.
      */
     public String getDireccion() {
+
         return direccion;
     }
 
@@ -60,6 +65,7 @@ public class Coleccionista extends Usuario {
      * Modifica la direccion del coleccionista.
      */
     public void setDireccion(String direccion) {
+
         this.direccion = direccion;
     }
 
@@ -67,6 +73,7 @@ public class Coleccionista extends Usuario {
      * Obtiene la lista de intereses del coleccionista.
      */
     public ArrayList<String> getIntereses() {
+
         return intereses;
     }
 
@@ -74,6 +81,7 @@ public class Coleccionista extends Usuario {
      * Modifica la lista de intereses del coleccionista.
      */
     public void setIntereses(ArrayList<String> intereses) {
+
         this.intereses = intereses;
     }
 
@@ -81,6 +89,7 @@ public class Coleccionista extends Usuario {
      * Obtiene la lista de objetos propios del coleccionista.
      */
     public ArrayList<ObjetoSubastable> getObjetosPropios() {
+
         return objetosPropios;
     }
 
@@ -88,6 +97,7 @@ public class Coleccionista extends Usuario {
      * Modifica la lista de objetos propios del coleccionista.
      */
     public void setObjetosPropios(ArrayList<ObjetoSubastable> objetosPropios) {
+
         this.objetosPropios = objetosPropios;
     }
 
@@ -95,6 +105,7 @@ public class Coleccionista extends Usuario {
      * Agrega un interes a la lista de intereses del coleccionista.
      */
     public void agregarInteres(String interes) {
+
         intereses.add(interes);
     }
 
@@ -102,7 +113,20 @@ public class Coleccionista extends Usuario {
      * Agrega un objeto a la lista de objetos propios del coleccionista.
      */
     public void agregarObjetoPropio(ObjetoSubastable objeto) {
+
         objetosPropios.add(objeto);
+    }
+
+    public boolean isModerador() {
+        return moderador;
+    }
+
+    public void setModerador(boolean moderador) {
+        this.moderador = moderador;
+    }
+
+    public void asignarComoModerador() {
+        this.moderador = true;
     }
 
     /**
@@ -110,6 +134,7 @@ public class Coleccionista extends Usuario {
      */
     @Override
     public String getTipoUsuario() {
+
         return "Coleccionista";
     }
 
@@ -122,22 +147,11 @@ public class Coleccionista extends Usuario {
                 + " | Puntuacion: " + puntuacion
                 + " | Direccion: " + direccion
                 + " | Intereses: " + intereses.size()
-                + " | Objetos propios: " + objetosPropios.size();
+                + " | Objetos propios: " + objetosPropios.size() + " | Moderador: " + moderador;
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-
-        if (obj == null || this.getClass() != obj.getClass()) {
-            return false;
-        }
-
-        Coleccionista other = (Coleccionista) obj;
-
-        return this.getIdentificacion() != null &&
-                this.getIdentificacion().equals(other.getIdentificacion());
+        return super.equals(obj);
     }
 }

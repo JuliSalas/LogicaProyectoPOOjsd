@@ -1,5 +1,7 @@
 package cr.ac.ucenfotec.bl.entities;
 
+import java.time.LocalDateTime;
+
 /**
  * Representa una oferta realizada por un usuario sobre una subasta.
  */
@@ -7,6 +9,7 @@ public class Oferta {
 
     private Usuario oferente;
     private double precioOfertado;
+    private LocalDateTime fechaOferta;
 
     /**
      * Constructor por defecto de la clase Oferta.
@@ -20,6 +23,7 @@ public class Oferta {
     public Oferta(Usuario oferente, double precioOfertado) {
         this.oferente = oferente;
         this.precioOfertado = precioOfertado;
+        this.fechaOferta = LocalDateTime.now();
     }
 
     /**
@@ -53,6 +57,15 @@ public class Oferta {
     /**
      * Obtiene la puntuacion del oferente si es vendedor o coleccionista.
      */
+
+    public LocalDateTime getFechaOferta() {
+        return fechaOferta;
+    }
+
+    public void setFechaOferta(LocalDateTime fechaOferta) {
+        this.fechaOferta = fechaOferta;
+    }
+
     public double getPuntuacionOferente() {
         if (oferente instanceof Vendedor) {
             return ((Vendedor) oferente).getPuntuacion();
@@ -78,7 +91,7 @@ public class Oferta {
 
         return "Oferente: " + nombreOferente
                 + " | Puntuacion: " + getPuntuacionOferente()
-                + " | Precio: " + precioOfertado;
+                + " | Precio: " + precioOfertado + " | Fecha oferta: " + fechaOferta;
     }
 
     /**

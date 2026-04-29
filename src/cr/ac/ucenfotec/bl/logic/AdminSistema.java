@@ -9,6 +9,7 @@ import cr.ac.ucenfotec.bl.entities.Subasta;
 import cr.ac.ucenfotec.bl.entities.Usuario;
 import cr.ac.ucenfotec.bl.entities.Vendedor;
 import cr.ac.ucenfotec.dl.Data;
+import cr.ac.ucenfotec.bl.entities.Categoria;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -16,7 +17,6 @@ import java.util.ArrayList;
 
 /**
  * Clase encargada de administrar la lógica principal del sistema de subastas.
- * Implementa el patrón Singleton para evitar instanciaciones directas desde la interfaz.
  */
 public class AdminSistema {
 
@@ -32,6 +32,7 @@ public class AdminSistema {
      * Obtiene la única instancia de AdminSistema.
      */
     public static AdminSistema obtenerInstancia() {
+
         return instancia;
     }
 
@@ -39,6 +40,7 @@ public class AdminSistema {
      * Verifica si existe al menos un moderador.
      */
     public boolean existeModerador() {
+
         return Data.existeModerador();
     }
 
@@ -119,6 +121,7 @@ public class AdminSistema {
      * Obtiene la lista de usuarios.
      */
     public ArrayList<Usuario> getUsuarios() {
+
         return Data.getUsuarios();
     }
 
@@ -126,6 +129,7 @@ public class AdminSistema {
      * Indica si hay usuarios registrados.
      */
     public boolean hayUsuarios() {
+
         return Data.hayUsuarios();
     }
 
@@ -133,6 +137,7 @@ public class AdminSistema {
      * Obtiene un usuario por índice.
      */
     public Usuario getUsuarioPorIndice(int indice) {
+
         return Data.getUsuarioPorIndice(indice);
     }
 
@@ -153,6 +158,7 @@ public class AdminSistema {
      * Obtiene la lista de objetos.
      */
     public ArrayList<ObjetoSubastable> getObjetos() {
+
         return Data.getObjetos();
     }
 
@@ -160,6 +166,7 @@ public class AdminSistema {
      * Indica si hay objetos registrados.
      */
     public boolean hayObjetos() {
+
         return Data.hayObjetos();
     }
 
@@ -167,6 +174,7 @@ public class AdminSistema {
      * Obtiene un objeto por índice.
      */
     public ObjetoSubastable getObjetoPorIndice(int indice) {
+
         return Data.getObjetoPorIndice(indice);
     }
 
@@ -207,6 +215,7 @@ public class AdminSistema {
      * Obtiene la lista de subastas.
      */
     public ArrayList<Subasta> getSubastas() {
+
         return Data.getSubastas();
     }
 
@@ -214,6 +223,7 @@ public class AdminSistema {
      * Indica si hay subastas registradas.
      */
     public boolean haySubastas() {
+
         return Data.haySubastas();
     }
 
@@ -221,6 +231,7 @@ public class AdminSistema {
      * Obtiene una subasta por índice.
      */
     public Subasta getSubastaPorIndice(int indice) {
+
         return Data.getSubastaPorIndice(indice);
     }
 
@@ -277,12 +288,179 @@ public class AdminSistema {
         return Data.getOrdenes();
     }
 
+    public String modificarUsuario(String id, String nuevoNombre, String nuevoCorreo) {
+        if (Data.modificarUsuario(id, nuevoNombre, nuevoCorreo)) {
+            return "Usuario modificado correctamente.";
+        }
+
+        return "No se encontró el usuario.";
+    }
+
+    public String activarUsuario(String id) {
+        if (Data.activarUsuario(id)) {
+            return "Usuario activado correctamente.";
+        }
+
+        return "No se encontró el usuario.";
+    }
+
+    public String inactivarUsuario(String id) {
+        if (Data.inactivarUsuario(id)) {
+            return "Usuario inactivado correctamente.";
+        }
+
+        return "No se encontró el usuario.";
+    }
+
+    public String crearCategoria(String nombre, String descripcion) {
+        Categoria categoria = new Categoria(nombre, descripcion);
+
+        if (!Data.registrarCategoria(categoria)) {
+            return "La categoría ya existe.";
+        }
+
+        return "Categoría registrada correctamente.";
+    }
+
+    public ArrayList<Categoria> getCategorias() {
+        return Data.getCategorias();
+    }
+
+    public String seleccionarColeccionistaComoModerador(Coleccionista coleccionista) {
+        if (coleccionista == null) {
+            return "Debe seleccionar un coleccionista válido.";
+        }
+
+        coleccionista.asignarComoModerador();
+        return "Coleccionista asignado como moderador correctamente.";
+    }
+
+    public String cerrarSubasta(Subasta subasta) {
+        if (subasta == null) {
+            return "Debe seleccionar una subasta válida.";
+        }
+
+        subasta.cerrarSubasta();
+        subasta.asignarGanador();
+
+        if (subasta.getGanador() == null) {
+            return "Subasta cerrada, pero no hay ganador porque no existen ofertas.";
+        }
+
+        return "Subasta cerrada correctamente. Ganador: " + subasta.getGanador().getNombreCompleto();
+    }
+
+    public String aceptarAdjudicacion(Subasta subasta) {
+        if (subasta == null) {
+            return "Debe seleccionar una subasta válida.";
+        }
+
+        if (subasta.getGanador() == null) {
+            return "No se puede aceptar la adjudicación porque no hay ganador.";
+        }
+
+        subasta.aceptarAdjudicacion();
+        generarOrdenCompra(subasta);
+
+        return "Adjudicación aceptada y orden de compra generada.";
+    }
+
+    public String generarOrdenCompra(Subasta subasta) {
+        if (subasta == null || subasta.getGanador() == null) {
+            return "No se puede generar la orden.";
+        }
+
+        Oferta ofertaMayor = subasta.getOfertaMayor();
+
+        if (ofertaMayor == null) {
+            return "No hay oferta ganadora.";
+        }
+
+        OrdenAdjudicacion orden = new OrdenAdjudicacion(
+                subasta.getGanador().getNombreCompleto(),
+                LocalDate.now(),
+                ofertaMayor.getPrecioOfertado()
+        );
+
+        for (ObjetoSubastable objeto : subasta.getObjetosSubastados()) {
+            orden.agregarObjeto(objeto);
+        }
+
+        Data.registrarOrden(orden);
+
+        return "Orden generada correctamente.";
+    }
+
     /**
-     * Compara por referencia.
+     * Cierra una subasta usando su índice dentro de la lista.
+     *
+     * @param indice índice de la subasta.
+     * @return mensaje con el resultado de la operación.
+     */
+    public String cerrarSubasta(int indice) {
+        Subasta subasta = Data.getSubastaPorIndice(indice);
+
+        if (subasta == null) {
+            return "No se encontró la subasta.";
+        }
+
+        return cerrarSubasta(subasta);
+    }
+
+    /**
+     * Lista las subastas relacionadas con un usuario según su identificación.
+     *
+     * @param idUsuario identificación del usuario.
+     * @return texto con las subastas relacionadas con el usuario.
+     */
+    public String listarMisSubastas(String idUsuario) {
+        Usuario usuario = Data.buscarUsuarioPorId(idUsuario);
+
+        if (usuario == null) {
+            return "No se encontró el usuario.";
+        }
+
+        ArrayList<Subasta> misSubastas = listarMisSubastas(usuario);
+
+        if (misSubastas.isEmpty()) {
+            return "El usuario no tiene subastas relacionadas.";
+        }
+
+        String resultado = "";
+
+        for (int i = 0; i < misSubastas.size(); i++) {
+            resultado += i + ". " + misSubastas.get(i) + "\n";
+        }
+
+        return resultado;
+    }
+
+    public ArrayList<Subasta> listarMisSubastas(Usuario usuario) {
+        ArrayList<Subasta> misSubastas = new ArrayList<>();
+
+        for (Subasta subasta : Data.getSubastas()) {
+            if (subasta.getCreador().equals(usuario)) {
+                misSubastas.add(subasta);
+            } else {
+                for (Oferta oferta : subasta.getListaOfertas()) {
+                    if (oferta.getOferente().equals(usuario)) {
+                        misSubastas.add(subasta);
+                        break;
+                    }
+                }
+            }
+        }
+
+        return misSubastas;
+    }
+
+    /**
+     * Compara por referencia con un equals.
      */
 
     @Override
     public boolean equals(Object obj) {
+
         return this == obj;
     }
 }

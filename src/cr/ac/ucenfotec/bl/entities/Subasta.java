@@ -15,6 +15,9 @@ public class Subasta {
     private String estado;
     private ArrayList<ObjetoSubastable> objetosSubastados;
     private ArrayList<Oferta> listaOfertas;
+    private Usuario moderadorAsignado;
+    private Usuario ganador;
+    private boolean adjudicacionAceptada;
 
     /**
      * Constructor por defecto de la clase Subasta.
@@ -33,6 +36,7 @@ public class Subasta {
         this.creador = creador;
         this.precioMinimoAceptacion = precioMinimoAceptacion;
         this.estado = estado;
+        this.adjudicacionAceptada = false;
         objetosSubastados = new ArrayList<>();
         listaOfertas = new ArrayList<>();
     }
@@ -133,6 +137,66 @@ public class Subasta {
      */
     public void agregarOferta(Oferta oferta) {
         listaOfertas.add(oferta);
+    }
+
+    public Usuario getModeradorAsignado() {
+        return moderadorAsignado;
+    }
+
+    public void setModeradorAsignado(Usuario moderadorAsignado) {
+        this.moderadorAsignado = moderadorAsignado;
+    }
+
+    public Usuario getGanador() {
+        return ganador;
+    }
+
+    public void setGanador(Usuario ganador) {
+        this.ganador = ganador;
+    }
+
+    public boolean isAdjudicacionAceptada() {
+        return adjudicacionAceptada;
+    }
+
+    public void setAdjudicacionAceptada(boolean adjudicacionAceptada) {
+        this.adjudicacionAceptada = adjudicacionAceptada;
+    }
+
+    public int getCantidadOfertas() {
+        return listaOfertas.size();
+    }
+
+    public Oferta getOfertaMayor() {
+        if (listaOfertas.isEmpty()) {
+            return null;
+        }
+
+        Oferta mayor = listaOfertas.get(0);
+
+        for (Oferta oferta : listaOfertas) {
+            if (oferta.getPrecioOfertado() > mayor.getPrecioOfertado()) {
+                mayor = oferta;
+            }
+        }
+
+        return mayor;
+    }
+
+    public void cerrarSubasta() {
+        this.estado = "Cerrada";
+    }
+
+    public void asignarGanador() {
+        Oferta ofertaMayor = getOfertaMayor();
+
+        if (ofertaMayor != null) {
+            this.ganador = ofertaMayor.getOferente();
+        }
+    }
+
+    public void aceptarAdjudicacion() {
+        this.adjudicacionAceptada = true;
     }
 
     /**

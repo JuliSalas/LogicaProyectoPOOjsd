@@ -6,6 +6,7 @@ import cr.ac.ucenfotec.bl.entities.Oferta;
 import cr.ac.ucenfotec.bl.entities.OrdenAdjudicacion;
 import cr.ac.ucenfotec.bl.entities.Subasta;
 import cr.ac.ucenfotec.bl.entities.Usuario;
+import cr.ac.ucenfotec.bl.entities.Categoria;
 
 import java.util.ArrayList;
 
@@ -20,6 +21,7 @@ public class Data {
     private static final ArrayList<Oferta> ofertas = new ArrayList<>();
     private static final ArrayList<ObjetoSubastable> objetos = new ArrayList<>();
     private static final ArrayList<OrdenAdjudicacion> ordenes = new ArrayList<>();
+    private static final ArrayList<Categoria> categorias = new ArrayList<>();
 
     /**
      * Constructor privado para evitar instancia.
@@ -96,6 +98,7 @@ public class Data {
      * Indica si un objeto ya existe en la lista.
      */
     public static boolean existeObjeto(ObjetoSubastable objeto) {
+
         return objetos.contains(objeto);
     }
 
@@ -103,6 +106,7 @@ public class Data {
      * Obtiene todos los objetos registrados.
      */
     public static ArrayList<ObjetoSubastable> getObjetos() {
+
         return objetos;
     }
 
@@ -110,6 +114,7 @@ public class Data {
      * Indica si hay objetos registrados.
      */
     public static boolean hayObjetos() {
+
         return !objetos.isEmpty();
     }
 
@@ -138,6 +143,7 @@ public class Data {
      * Indica si una subasta ya existe en la lista.
      */
     public static boolean existeSubasta(Subasta subasta) {
+
         return subastas.contains(subasta);
     }
 
@@ -145,6 +151,7 @@ public class Data {
      * Obtiene todas las subastas registradas.
      */
     public static ArrayList<Subasta> getSubastas() {
+
         return subastas;
     }
 
@@ -152,6 +159,7 @@ public class Data {
      * Indica si hay subastas registradas.
      */
     public static boolean haySubastas() {
+
         return !subastas.isEmpty();
     }
 
@@ -178,6 +186,7 @@ public class Data {
      * Obtiene todas las ofertas registradas.
      */
     public static ArrayList<Oferta> getOfertas() {
+
         return ofertas;
     }
 
@@ -185,6 +194,7 @@ public class Data {
      * Indica si hay ofertas registradas.
      */
     public static boolean hayOfertas() {
+
         return !ofertas.isEmpty();
     }
 
@@ -197,11 +207,79 @@ public class Data {
         }
     }
 
+    public static boolean registrarCategoria(Categoria categoria) {
+        if (categoria == null || categorias.contains(categoria)) {
+            return false;
+        }
+
+        categorias.add(categoria);
+        return true;
+    }
+
+    public static ArrayList<Categoria> getCategorias() {
+        return categorias;
+    }
+
+    public static Usuario buscarUsuarioPorCorreo(String correo) {
+        for (Usuario usuario : usuarios) {
+            if (usuario.getCorreoElectronico().equalsIgnoreCase(correo)) {
+                return usuario;
+            }
+        }
+
+        return null;
+    }
+
+    public static boolean modificarUsuario(String id, String nuevoNombre, String nuevoCorreo) {
+        for (Usuario usuario : usuarios) {
+            if (usuario.getIdentificacion().equals(id)) {
+                usuario.setNombreCompleto(nuevoNombre);
+                usuario.setCorreoElectronico(nuevoCorreo);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static boolean activarUsuario(String id) {
+        for (Usuario usuario : usuarios) {
+            if (usuario.getIdentificacion().equals(id)) {
+                usuario.activar();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static boolean inactivarUsuario(String id) {
+        for (Usuario usuario : usuarios) {
+            if (usuario.getIdentificacion().equals(id)) {
+                usuario.inactivar();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /**
      * Obtiene todas las órdenes registradas.
      */
     public static ArrayList<OrdenAdjudicacion> getOrdenes() {
+
         return ordenes;
+    }
+
+    public static Usuario buscarUsuarioPorId(String idUsuario) {
+        for (Usuario usuario : usuarios) {
+            if (usuario.getIdentificacion().equals(idUsuario)) {
+                return usuario;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -209,6 +287,7 @@ public class Data {
      */
     @Override
     public boolean equals(Object obj) {
+
         return this == obj;
     }
 }

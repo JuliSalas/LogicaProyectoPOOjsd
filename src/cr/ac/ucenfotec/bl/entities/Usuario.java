@@ -14,6 +14,7 @@ public class Usuario {
     private LocalDate fechaNacimiento;
     private String contrasena;
     private String correoElectronico;
+    private boolean activo = true;
 
     /**
      * Constructor por defecto de la clase Usuario.
@@ -24,6 +25,7 @@ public class Usuario {
     /**
      * Construye un usuario con sus datos principales.
      */
+
     public Usuario(String nombreCompleto, String identificacion, LocalDate fechaNacimiento,
                    String contrasena, String correoElectronico) {
         this.nombreCompleto = nombreCompleto;
@@ -31,12 +33,14 @@ public class Usuario {
         this.fechaNacimiento = fechaNacimiento;
         this.contrasena = contrasena;
         this.correoElectronico = correoElectronico;
+        this.activo = true;
     }
 
     /**
      * Obtiene el nombre completo del usuario.
      */
     public String getNombreCompleto() {
+
         return nombreCompleto;
     }
 
@@ -44,6 +48,7 @@ public class Usuario {
      * Modifica el nombre completo del usuario.
      */
     public void setNombreCompleto(String nombreCompleto) {
+
         this.nombreCompleto = nombreCompleto;
     }
 
@@ -51,6 +56,7 @@ public class Usuario {
      * Obtiene la identificacion del usuario.
      */
     public String getIdentificacion() {
+
         return identificacion;
     }
 
@@ -58,6 +64,7 @@ public class Usuario {
      * Modifica la identificacion del usuario.
      */
     public void setIdentificacion(String identificacion) {
+
         this.identificacion = identificacion;
     }
 
@@ -65,6 +72,7 @@ public class Usuario {
      * Obtiene la fecha de nacimiento del usuario.
      */
     public LocalDate getFechaNacimiento() {
+
         return fechaNacimiento;
     }
 
@@ -79,6 +87,7 @@ public class Usuario {
      * Obtiene la contrasena del usuario.
      */
     public String getContrasena() {
+
         return contrasena;
     }
 
@@ -86,6 +95,7 @@ public class Usuario {
      * Modifica la contrasena del usuario.
      */
     public void setContrasena(String contrasena) {
+
         this.contrasena = contrasena;
     }
 
@@ -93,6 +103,7 @@ public class Usuario {
      * Obtiene el correo electronico del usuario.
      */
     public String getCorreoElectronico() {
+
         return correoElectronico;
     }
 
@@ -100,6 +111,7 @@ public class Usuario {
      * Modifica el correo electronico del usuario.
      */
     public void setCorreoElectronico(String correoElectronico) {
+
         this.correoElectronico = correoElectronico;
     }
 
@@ -117,6 +129,7 @@ public class Usuario {
      * Indica si el usuario es mayor de edad.
      */
     public boolean esMayorDeEdad() {
+
         return getEdad() >= 18;
     }
 
@@ -124,7 +137,24 @@ public class Usuario {
      * Obtiene el tipo de usuario.
      */
     public String getTipoUsuario() {
+
         return "Usuario";
+    }
+
+    public boolean isActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
+    }
+
+    public void activar() {
+        this.activo = true;
+    }
+
+    public void inactivar() {
+        this.activo = false;
     }
 
     /**
@@ -136,7 +166,7 @@ public class Usuario {
                 + " | Nombre: " + nombreCompleto
                 + " | ID: " + identificacion
                 + " | Edad: " + getEdad()
-                + " | Correo: " + correoElectronico;
+                + " | Correo: " + correoElectronico + " | Activo: " + activo;
     }
 
     /**
